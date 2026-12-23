@@ -74,7 +74,7 @@ namespace Atlassian.Jira.Test
                 var proxied = ServeOneProxyRequestAsync(listener, "{\"version\":\"9.0\"}");
                 var result = await Task.Run(() => client.GetValidJsonFromResponse(request, new RestResponse { ErrorMessage = "connection reset" }));
 
-                Assert.Equal("GET http://jira.example.invalid/rest/api/2/serverInfo HTTP/1.1", await proxied);
+                Assert.Equal("GET http://jira.example.invalid/rest/api/2/serverInfo HTTP/1.1", await proxied.WaitAsync(TimeSpan.FromSeconds(10)));
                 Assert.Equal("9.0", (string)result["version"]);
                 Assert.Same(defaultProxy, HttpClient.DefaultProxy);
             }
