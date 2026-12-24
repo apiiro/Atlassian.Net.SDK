@@ -298,7 +298,7 @@ namespace Atlassian.Jira.Remote
 
             if (_restClient.Proxy != null)
             {
-                HttpClient.DefaultProxy = _restClient.Proxy;
+                handler.Proxy = _restClient.Proxy;
             }
 
             var client = new HttpClient(handler);
